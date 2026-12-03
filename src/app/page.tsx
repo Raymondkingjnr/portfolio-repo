@@ -1,6 +1,7 @@
 import { About } from "@/components/about";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
+import { SectionIndicator } from "@/components/section-indicator";
 import {client} from "@/sanity/client";
 import {workExperienceQuery} from "@/api/work-experience-api";
 import {projectQuery} from "@/api/projects-api";
@@ -32,6 +33,7 @@ export default async function Home() {
     return (
     <div className="relative">
         <Nav />
+        <SectionIndicator />
         <Hero resume={resumeData}/>
         <About />
         <Skills Stacks={stacks || []}/>

@@ -1,56 +1,91 @@
-import {Section} from "@/components/section";
+import { Section } from "@/components/section";
 import PopInSection from "@/components/pop-in-section";
 
 const stats = [
-    { value: "4+", label: "Years Experience" },
-    { value: "15+", label: "Projects Built" },
-    { value: "1000+", label: "Git Commits" },
-    { value: "∞", label: "Production Apps" },
+  { value: "4+", label: "Years building" },
+  { value: "15+", label: "Projects shipped" },
+  { value: "1K+", label: "Git commits" },
+  { value: "∞", label: "Ideas to build" },
 ];
 
-export const About =() => {
-    return (
-        <Section
-            id="about"
-            eyebrow="About"
-            title={
-                <>
-                    Engineering polished frontends <em className="text-gradient-gold not-italic">since 2021</em>.
-                </>
-            }
-        >
-            <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-                <div className="space-y-6 text-xs leading-relaxed text-muted-foreground sm:text-lg">
-                    <p>
-                        Over the last four years I&#39;ve built production-grade frontend applications with a
-                        singular focus on <span className="text-foreground">performance, accessibility, and reusable architecture</span>.
-                        I care about the seams of software — the design tokens, the loading states, the empty screens,
-                        the type boundaries — because that&#39;s where great products are made or unmade.
-                    </p>
-                    <p>
-                        I&#39;ve shipped AI-powered mobile apps, real-time travel booking platforms, marketplaces, and
-                        dashboards used every day. I enjoy solving the hard problems: integrating complex APIs,
-                        taming state, hitting Lighthouse scores in the high 90s, and shaping component systems that
-                        teams can move fast on without breaking things.
-                    </p>
-                    <p className="text-foreground">
-                        Code should be inevitable, not clever. Interfaces should feel obvious, not decorated.
-                    </p>
+export const About = () => {
+  return (
+    <Section
+      id="about"
+      eyebrow="A LITTLE ABOUT ME"
+      title={
+        <>
+          I turn complex ideas into{" "}
+          <em className="text-gradient-gold not-italic">
+            thoughtful interfaces.
+          </em>
+        </>
+      }
+    >
+      <div className="grid gap-12 lg:grid-cols-[1.4fr_0.8fr] lg:gap-20">
+        {/* Introduction */}
+        <PopInSection className="flex flex-col justify-between">
+          <div className="max-w-2xl space-y-6 text-sm leading-8 text-muted-foreground sm:text-base sm:leading-9">
+            <p>
+              I'm a frontend engineer with over four years of experience
+              building production-ready web and mobile applications. My focus is
+              on creating interfaces that balance{" "}
+              <span className="text-foreground">
+                performance, accessibility, and maintainable architecture.
+              </span>
+            </p>
+
+            <p>
+              I've worked across AI-powered applications, travel platforms,
+              marketplaces, and data-driven dashboards. From integrating complex
+              APIs and managing application state to building reusable component
+              systems, I enjoy turning challenging technical requirements into
+              experiences that feel simple.
+            </p>
+
+            <p className="border-l-2 border-gold/60 pl-5 text-base font-medium leading-8 text-foreground sm:text-lg">
+              Good engineering isn't just about making things work. It's about
+              making them work beautifully, reliably, and at scale.
+            </p>
+          </div>
+
+          <div className="mt-10 flex items-center gap-3">
+            <span className="size-2 rounded-full bg-emerald-400" />
+            <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+              Focused on building what matters
+            </span>
+          </div>
+        </PopInSection>
+
+        {/* Statistics */}
+        <PopInSection className="lg:pt-2">
+          <div className="grid grid-cols-2">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`group border-foreground/10 p-5 sm:p-7 ${
+                  index % 2 === 0 ? "border-r" : ""
+                } ${index < 2 ? "border-b" : ""}`}
+              >
+                <div className="font-display text-4xl tracking-tight text-foreground transition-colors duration-300 group-hover:text-gold-soft sm:text-5xl lg:text-6xl">
+                  {stat.value}
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                    {stats.map((s, i) => (
-                        <PopInSection
-                            key={i}
-                            className="glass group relative overflow-hidden rounded-2xl p-5 transition-transform hover:-translate-y-1"
-                        >
-                            <div className="absolute inset-0 -z-10 bg-linear-to-br from-[color-mix(in_oklab,var(--gold)_10%,transparent)] to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                            <div className="font-display text-4xl text-gradient-gold sm:text-5xl">{s.value}</div>
-                            <div className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">{s.label}</div>
-                        </PopInSection>
-                    ))}
-                </div>
-            </div>
-        </Section>
-    )
-}
+                <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:text-xs">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 border-t border-foreground/10 pt-5">
+            <p className="text-xs leading-6 text-muted-foreground">
+              Building thoughtful digital experiences, one component and one
+              problem at a time.
+            </p>
+          </div>
+        </PopInSection>
+      </div>
+    </Section>
+  );
+};
