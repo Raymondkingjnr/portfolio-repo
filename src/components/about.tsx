@@ -27,7 +27,7 @@ export const About = () => {
         <PopInSection className="flex flex-col justify-between">
           <div className="max-w-2xl space-y-6 text-sm leading-8 text-muted-foreground sm:text-base sm:leading-9">
             <p>
-              I'm a frontend engineer with over four years of experience
+              I&apos;m a frontend engineer with over four years of experience
               building production-ready web and mobile applications. My focus is
               on creating interfaces that balance{" "}
               <span className="text-foreground">
@@ -36,7 +36,7 @@ export const About = () => {
             </p>
 
             <p>
-              I've worked across AI-powered applications, travel platforms,
+              I&apos;ve worked across AI-powered applications, travel platforms,
               marketplaces, and data-driven dashboards. From integrating complex
               APIs and managing application state to building reusable component
               systems, I enjoy turning challenging technical requirements into
@@ -44,7 +44,7 @@ export const About = () => {
             </p>
 
             <p className="border-l-2 border-gold/60 pl-5 text-base font-medium leading-8 text-foreground sm:text-lg">
-              Good engineering isn't just about making things work. It's about
+              Good engineering isn&apos;t just about making things work. It&apos;s about
               making them work beautifully, reliably, and at scale.
             </p>
           </div>

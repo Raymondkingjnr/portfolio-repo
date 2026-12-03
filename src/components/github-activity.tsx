@@ -69,7 +69,7 @@ export const GitHubActivity = () => {
 
                 <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">
                   My code, experiments, side projects, and ongoing journey as a
-                  developer. Explore what I've been working on.
+                  developer. Explore what I&apos;ve been working on.
                 </p>
               </div>
 
